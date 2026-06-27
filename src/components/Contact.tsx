@@ -50,38 +50,42 @@ export default function Contact() {
             </div>
 
             {/* Info Items */}
-            <div className="space-y-4">
-              <div className="flex items-center gap-4 p-4 rounded-[2rem] bg-cardbg border border-border-subtle shadow-sm">
-                <div className="p-3 bg-primary/10 border border-primary/20 text-accent rounded-2xl">
+            <div className="space-y-3.5 w-full">
+              <div className="flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl sm:rounded-[2rem] bg-cardbg border border-border-subtle shadow-sm w-full overflow-hidden">
+                <div className="p-3 bg-primary/10 border border-primary/20 text-accent rounded-xl shrink-0">
                   <Mail size={18} />
                 </div>
-                <div>
-                  <p className="text-[10px] text-sage/60 font-semibold tracking-wider uppercase font-mono">Routing Endpoint</p>
-                  <a href="mailto:rakeshkr8685@gmail.com" className="text-sm font-semibold text-cream hover:text-accent transition-colors font-mono">
+                <div className="min-w-0 flex-1">
+                  <p className="text-[9px] text-sage/60 font-semibold tracking-wider uppercase font-mono">Routing Endpoint</p>
+                  <a 
+                    href="mailto:rakeshkr8685@gmail.com" 
+                    className="text-xs sm:text-sm font-semibold text-cream hover:text-accent transition-colors font-mono truncate max-w-[150px] xs:max-w-none block"
+                    title="rakeshkr8685@gmail.com"
+                  >
                     rakeshkr8685@gmail.com
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 p-4 rounded-[2rem] bg-cardbg border border-border-subtle shadow-sm">
-                <div className="p-3 bg-primary/10 border border-primary/20 text-accent rounded-2xl">
+              <div className="flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl sm:rounded-[2rem] bg-cardbg border border-border-subtle shadow-sm w-full overflow-hidden">
+                <div className="p-3 bg-primary/10 border border-primary/20 text-accent rounded-xl shrink-0">
                   <Phone size={18} />
                 </div>
-                <div>
-                  <p className="text-[10px] text-sage/60 font-semibold tracking-wider uppercase font-mono">Telecom Line</p>
-                  <a href="tel:8226988306" className="text-sm font-semibold text-cream hover:text-accent transition-colors font-mono">
+                <div className="min-w-0 flex-1">
+                  <p className="text-[9px] text-sage/60 font-semibold tracking-wider uppercase font-mono">Telecom Line</p>
+                  <a href="tel:8226988306" className="text-xs sm:text-sm font-semibold text-cream hover:text-accent transition-colors font-mono block">
                     +91 8226988306
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 p-4 rounded-[2rem] bg-cardbg border border-border-subtle shadow-sm">
-                <div className="p-3 bg-primary/10 border border-primary/20 text-accent rounded-2xl">
+              <div className="flex items-center gap-3.5 p-3.5 sm:p-4 rounded-2xl sm:rounded-[2rem] bg-cardbg border border-border-subtle shadow-sm w-full overflow-hidden">
+                <div className="p-3 bg-primary/10 border border-primary/20 text-accent rounded-xl shrink-0">
                   <MapPin size={18} />
                 </div>
-                <div>
-                  <p className="text-[10px] text-sage/60 font-semibold tracking-wider uppercase font-mono">Operations Zone</p>
-                  <p className="text-sm font-semibold text-cream font-sans">
+                <div className="min-w-0 flex-1">
+                  <p className="text-[9px] text-sage/60 font-semibold tracking-wider uppercase font-mono">Operations Zone</p>
+                  <p className="text-xs sm:text-sm font-semibold text-cream font-sans block">
                     Greater Noida, India
                   </p>
                 </div>

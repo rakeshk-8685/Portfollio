@@ -74,23 +74,23 @@ export default function Hero() {
         <div className="absolute inset-0 bg-grid-pattern opacity-[0.02]" />
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-center relative z-10">
+      <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center relative z-10">
         
         {/* Left Column: Bold Typography & Personal Branding */}
-        <div className="lg:col-span-6 flex flex-col items-start text-left space-y-6 select-none">
+        <div className="lg:col-span-6 flex flex-col items-start text-left space-y-5 select-none w-full">
           
           {/* Small pill badge */}
           <motion.div
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
-            className="inline-flex items-center gap-2.5 px-4.5 py-1.5 rounded-full bg-white/70 border border-emerald-500/10 backdrop-blur-xl shadow-sm hover:border-emerald-500/20 transition-all duration-300"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-xl shadow-sm hover:border-primary/30 transition-all duration-300"
           >
             <span className="relative flex h-1.5 w-1.5">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500"></span>
             </span>
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-950/80 font-mono">
+            <span className="text-[9px] font-bold uppercase tracking-[0.25em] text-accent font-mono">
               HI, I'M RAKESH KUMAR
             </span>
           </motion.div>
@@ -105,7 +105,7 @@ export default function Hero() {
             <div className="overflow-hidden py-0.5 w-full">
               <motion.h1
                 variants={headingRow}
-                className="text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[4.2rem] font-black tracking-tight leading-[1.05] bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 to-teal-500 font-sans uppercase"
+                className="text-3xl xs:text-4xl sm:text-5xl lg:text-[3.2rem] xl:text-[4rem] font-black tracking-tight leading-[1.05] bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 to-teal-500 font-sans uppercase"
               >
                 MERN STACK
               </motion.h1>
@@ -114,7 +114,7 @@ export default function Hero() {
             <div className="overflow-hidden py-0.5 w-full">
               <motion.h1
                 variants={headingRow}
-                className="text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[4.2rem] font-black tracking-tight leading-[1.05] text-emerald-950 font-sans uppercase"
+                className="text-3xl xs:text-4xl sm:text-5xl lg:text-[3.2rem] xl:text-[4rem] font-black tracking-tight leading-[1.05] text-cream font-sans uppercase"
               >
                 DEVELOPER &
               </motion.h1>
@@ -123,17 +123,17 @@ export default function Hero() {
             <div className="overflow-hidden py-0.5 w-full">
               <motion.h1
                 variants={headingRow}
-                className="text-4xl sm:text-5xl lg:text-[3.5rem] xl:text-[4.2rem] font-black tracking-tight leading-[1.05] text-emerald-950 font-sans uppercase"
+                className="text-3xl xs:text-4xl sm:text-5xl lg:text-[3.2rem] xl:text-[4rem] font-black tracking-tight leading-[1.05] text-cream font-sans uppercase"
               >
                 AI ENGINEER
               </motion.h1>
             </div>
 
             {/* Editorial Serif Subtitle */}
-            <div className="overflow-hidden py-2 w-full">
+            <div className="overflow-hidden py-2 w-full font-serif">
               <motion.span
                 variants={headingRow}
-                className="block text-2xl sm:text-3xl lg:text-[2.2rem] xl:text-[2.6rem] font-normal leading-[1.1] bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 via-teal-500 to-cyan-500 font-serif italic tracking-normal"
+                className="block text-xl xs:text-2xl sm:text-3xl lg:text-[2rem] xl:text-[2.4rem] font-normal leading-[1.15] bg-clip-text text-transparent bg-gradient-to-r from-emerald-600 via-teal-500 to-cyan-500 italic tracking-normal"
               >
                 Building AI-Powered Digital Experiences
               </motion.span>
@@ -145,7 +145,7 @@ export default function Hero() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="text-sm sm:text-base text-emerald-950/70 max-w-lg leading-relaxed font-sans"
+            className="text-sm sm:text-base text-sage leading-relaxed font-sans max-w-lg"
           >
             I build scalable MERN applications, AI-powered platforms, and intelligent digital products using React, Node.js, Express, MongoDB, and Machine Learning.
           </motion.p>
@@ -155,12 +155,12 @@ export default function Hero() {
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.5, ease: [0.16, 1, 0.3, 1] }}
-            className="flex flex-wrap gap-4 w-full sm:w-auto pt-4"
+            className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto pt-4"
           >
             {/* Explore Work Primary Button */}
             <button
               onClick={() => handleScrollToSection('projects')}
-              className="group px-8 py-4.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-teal-500 hover:to-cyan-500 text-white font-bold text-xs uppercase tracking-widest transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-emerald-500/20 hover:shadow-cyan-500/30"
+              className="group w-full sm:w-auto px-8 py-4.5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-teal-500 hover:to-cyan-500 text-white font-bold text-xs uppercase tracking-widest transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-emerald-500/20 hover:shadow-cyan-500/30 min-h-[44px]"
             >
               <span>Explore Work</span>
               <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
@@ -171,9 +171,9 @@ export default function Hero() {
               href="https://drive.google.com/file/d/1_8Uv786SJkCCJbZNI_5BE26kOE1rFCiO/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-4.5 rounded-full bg-white/70 hover:bg-white border border-emerald-500/10 hover:border-emerald-500/20 text-emerald-950 font-bold text-xs uppercase tracking-widest transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer shadow-sm shadow-emerald-950/[0.02]"
+              className="w-full sm:w-auto px-8 py-4.5 rounded-full bg-cardbg border border-border-subtle hover:border-border-strong text-cream font-bold text-xs uppercase tracking-widest transition-all duration-300 hover:-translate-y-0.5 flex items-center justify-center gap-2 cursor-pointer shadow-sm min-h-[44px]"
             >
-              <FileText size={13} className="text-emerald-600" />
+              <FileText size={13} className="text-emerald-500" />
               <span>View Resume</span>
             </a>
           </motion.div>

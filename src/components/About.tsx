@@ -11,10 +11,10 @@ export default function About() {
       </div>
 
       <div className="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           {/* Left Column: Glass Profile Placeholder with scanning lines */}
-          <div className="lg:col-span-5 flex justify-center">
+          <div className="md:col-span-5 flex justify-center w-full">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -84,7 +84,7 @@ export default function About() {
           </div>
 
           {/* Right Column: Personal Narrative Story & Value Modules */}
-          <div className="lg:col-span-7 flex flex-col justify-center text-left space-y-6">
+          <div className="md:col-span-7 flex flex-col justify-center text-left space-y-6 w-full">
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/10 border border-primary/20 text-[9px] font-bold uppercase tracking-widest text-accent font-mono">
                 <Terminal size={10} />

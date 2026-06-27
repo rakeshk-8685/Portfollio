@@ -93,7 +93,8 @@ export default function JobMatcherShowcase() {
 
     let animationId: number;
     const points: { x: number; y: number; z: number; baseSize: number }[] = [];
-    const numPoints = 70;
+    const isMobile = typeof window !== 'undefined' ? window.innerWidth < 768 : false;
+    const numPoints = isMobile ? 35 : 70;
     const sphereRadius = 80;
     const fov = 240;
 
@@ -116,7 +117,7 @@ export default function JobMatcherShowcase() {
 
     // Orbital ring structure
     const ringRadius = 115;
-    const numRingPoints = 40;
+    const numRingPoints = isMobile ? 20 : 40;
     const ringPoints: { x: number; y: number; z: number }[] = [];
     for (let i = 0; i < numRingPoints; i++) {
       const angle = (i / numRingPoints) * Math.PI * 2;
@@ -386,98 +387,101 @@ export default function JobMatcherShowcase() {
       ref={containerRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      className="w-full max-w-[540px] aspect-[1/1] relative flex items-center justify-center p-4 transition-transform duration-300 ease-out select-none cursor-pointer"
+      className="w-[290px] xs:w-[350px] sm:w-[460px] md:w-[540px] aspect-square relative flex items-center justify-center p-4 transition-transform duration-300 ease-out select-none cursor-pointer"
       style={{
         transform: `perspective(1000px) rotateY(${mouseOffset.x}deg) rotateX(${-mouseOffset.y}deg)`
       }}
     >
-      
-      {/* Background Glow Layer (Volumetric Mint & Cyan Core Glow) */}
-      <div className="absolute inset-12 rounded-full bg-gradient-to-br from-cyan-400/10 via-emerald-400/5 to-transparent blur-[70px] pointer-events-none -z-10" />
-
-      {/* 3D Holographic AI Core Orb Canvas */}
-      <div className="relative w-[400px] h-[400px] flex items-center justify-center z-10 transition-all duration-700">
-        <canvas ref={canvasRef} className="w-full h-full scale-[1.05]" />
+      {/* Scaled content wrapper */}
+      <div className="relative w-full h-full flex items-center justify-center scale-[0.56] xs:scale-[0.68] sm:scale-[0.82] md:scale-100 transition-all duration-300 origin-center shrink-0">
         
-        {/* Soft center light source */}
-        <div className="absolute w-[80px] h-[80px] rounded-full bg-gradient-to-tr from-cyan-400/20 to-emerald-400/20 blur-[15px] pointer-events-none mix-blend-screen" />
-      </div>
+        {/* Background Glow Layer (Volumetric Mint & Cyan Core Glow) */}
+        <div className="absolute inset-12 rounded-full bg-gradient-to-br from-cyan-400/10 via-emerald-400/5 to-transparent blur-[70px] pointer-events-none -z-10" />
 
-      {/* LAYERED GLASS METRIC CARDS */}
+        {/* 3D Holographic AI Core Orb Canvas */}
+        <div className="relative w-[400px] h-[400px] flex items-center justify-center z-10 transition-all duration-700">
+          <canvas ref={canvasRef} className="w-full h-full scale-[1.05]" />
+          
+          {/* Soft center light source */}
+          <div className="absolute w-[80px] h-[80px] rounded-full bg-gradient-to-tr from-cyan-400/20 to-emerald-400/20 blur-[15px] pointer-events-none mix-blend-screen" />
+        </div>
 
-      {/* Card 1: Top-Left (AI Core Affinity) */}
-      <motion.div
-        animate={{ y: [0, -6, 0] }}
-        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-4 left-[-10px] md:left-[-30px] p-4 rounded-2xl bg-white/70 border border-emerald-500/10 backdrop-blur-xl shadow-lg shadow-emerald-950/[0.03] z-20 flex flex-col gap-2 min-w-[190px] border-white/60 hover:-translate-y-1 hover:border-emerald-300/30 transition-all duration-300"
-      >
-        <RadialMetric 
-          score={96} 
-          label="React.js" 
-          sublabel="Frontend Core" 
-          color="#06B6D4" 
-        />
-      </motion.div>
+        {/* LAYERED GLASS METRIC CARDS */}
 
-      {/* Card 2: Top-Right (Node.js Architecture) */}
-      <motion.div
-        animate={{ y: [0, 6, 0] }}
-        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-        className="absolute top-16 right-[-10px] md:right-[-20px] p-4 rounded-2xl bg-white/70 border border-emerald-500/10 backdrop-blur-xl shadow-lg shadow-emerald-950/[0.03] z-20 flex flex-col gap-2 min-w-[210px] border-white/60 hover:-translate-y-1 hover:border-emerald-300/30 transition-all duration-300"
-      >
-        <RadialMetric 
-          score={94} 
-          label="Node.js" 
-          sublabel="Backend & Services" 
-          color="#10B981" 
-        />
-      </motion.div>
-
-      {/* Card 3: Bottom-Left (MongoDB & AI Engineering) */}
-      <motion.div
-        animate={{ y: [0, -5, 0] }}
-        transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
-        className="absolute bottom-12 left-[-15px] md:left-[-25px] p-5 rounded-2xl bg-white/70 border border-emerald-500/10 backdrop-blur-xl shadow-lg shadow-emerald-950/[0.03] z-20 flex flex-col gap-4 border-white/60 hover:-translate-y-1 hover:border-emerald-300/30 transition-all duration-300 min-w-[210px]"
-      >
-        <div className="flex flex-col gap-3.5">
+        {/* Card 1: Top-Left (AI Core Affinity) */}
+        <motion.div
+          animate={{ y: [0, -6, 0] }}
+          transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-4 left-[-10px] md:left-[-30px] p-4 rounded-2xl bg-white/70 border border-emerald-500/10 backdrop-blur-xl shadow-lg shadow-emerald-950/[0.03] z-20 flex flex-col gap-2 min-w-[190px] border-white/60 hover:-translate-y-1 hover:border-emerald-300/30 transition-all duration-300"
+        >
           <RadialMetric 
-            score={92} 
-            label="MongoDB" 
-            sublabel="Database Schema" 
-            color="#0f766e" 
+            score={96} 
+            label="React.js" 
+            sublabel="Frontend Core" 
+            color="#06B6D4" 
           />
-          <div className="h-px bg-emerald-950/5 w-full" />
+        </motion.div>
+
+        {/* Card 2: Top-Right (Node.js Architecture) */}
+        <motion.div
+          animate={{ y: [0, 6, 0] }}
+          transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+          className="absolute top-16 right-[-10px] md:right-[-20px] p-4 rounded-2xl bg-white/70 border border-emerald-500/10 backdrop-blur-xl shadow-lg shadow-emerald-950/[0.03] z-20 flex flex-col gap-2 min-w-[210px] border-white/60 hover:-translate-y-1 hover:border-emerald-300/30 transition-all duration-300"
+        >
           <RadialMetric 
-            score={90} 
-            label="AI Engineering" 
-            sublabel="Model Pipelines" 
+            score={94} 
+            label="Node.js" 
+            sublabel="Backend & Services" 
             color="#10B981" 
           />
-        </div>
-      </motion.div>
+        </motion.div>
 
-      {/* Premium Floating Verification Badge (Bottom-Right) */}
-      <motion.div
-        initial={{ opacity: 0, scale: 0.9 }}
-        animate={{ opacity: 1, scale: 1 }}
-        transition={{ delay: 0.8 }}
-        className="absolute bottom-6 right-[-10px] md:right-[-30px] p-4.5 rounded-2xl bg-emerald-950 text-white border border-emerald-500/20 backdrop-blur-xl shadow-2xl flex items-center gap-3.5 max-w-[260px] z-30 select-none hover:scale-[1.03] transition-all duration-300"
-      >
-        <div className="p-2.5 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/20 shrink-0">
-          <Award size={18} className="animate-pulse" />
-        </div>
-        <div className="text-left space-y-0.5">
-          <span className="block text-[8px] font-mono text-emerald-400 font-extrabold tracking-widest uppercase">
-            TOP 1% ENGINEERING PROFILE
-          </span>
-          <p className="text-[11px] font-extrabold text-white leading-tight font-display tracking-wide uppercase">
-            AI VERIFIED
-          </p>
-          <p className="text-[9px] text-white/50 font-mono">
-            PRODUCTION READY
-          </p>
-        </div>
-      </motion.div>
+        {/* Card 3: Bottom-Left (MongoDB & AI Engineering) */}
+        <motion.div
+          animate={{ y: [0, -5, 0] }}
+          transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut", delay: 0.2 }}
+          className="absolute bottom-12 left-[-15px] md:left-[-25px] p-5 rounded-2xl bg-white/70 border border-emerald-500/10 backdrop-blur-xl shadow-lg shadow-emerald-950/[0.03] z-20 flex flex-col gap-4 border-white/60 hover:-translate-y-1 hover:border-emerald-300/30 transition-all duration-300 min-w-[210px]"
+        >
+          <div className="flex flex-col gap-3.5">
+            <RadialMetric 
+              score={92} 
+              label="MongoDB" 
+              sublabel="Database Schema" 
+              color="#0f766e" 
+            />
+            <div className="h-px bg-emerald-950/5 w-full" />
+            <RadialMetric 
+              score={90} 
+              label="AI Engineering" 
+              sublabel="Model Pipelines" 
+              color="#10B981" 
+            />
+          </div>
+        </motion.div>
+
+        {/* Premium Floating Verification Badge (Bottom-Right) */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ delay: 0.8 }}
+          className="absolute bottom-6 right-[-10px] md:right-[-30px] p-4.5 rounded-2xl bg-emerald-950 text-white border border-emerald-500/20 backdrop-blur-xl shadow-2xl flex items-center gap-3.5 max-w-[260px] z-30 select-none hover:scale-[1.03] transition-all duration-300"
+        >
+          <div className="p-2.5 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 text-white shadow-md shadow-emerald-500/20 shrink-0">
+            <Award size={18} className="animate-pulse" />
+          </div>
+          <div className="text-left space-y-0.5">
+            <span className="block text-[8px] font-mono text-emerald-400 font-extrabold tracking-widest uppercase">
+              TOP 1% ENGINEERING PROFILE
+            </span>
+            <p className="text-[11px] font-extrabold text-white leading-tight font-display tracking-wide uppercase">
+              AI VERIFIED
+            </p>
+            <p className="text-[9px] text-white/50 font-mono">
+              PRODUCTION READY
+            </p>
+          </div>
+        </motion.div>
+      </div>
 
     </div>
   );

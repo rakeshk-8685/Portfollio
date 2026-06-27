@@ -272,7 +272,7 @@ export default function Skills() {
                               animate={{ opacity: 1, y: -6, x: "-50%", scale: 1 }}
                               exit={{ opacity: 0, y: 8, x: "-50%", scale: 0.95 }}
                               transition={{ duration: 0.15, ease: "easeOut" }}
-                              className="absolute bottom-full left-1/2 mb-2.5 px-3 py-2 bg-[#080d1a]/95 border border-border-strong rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.5)] text-xs text-cream z-50 w-52 text-center backdrop-blur-md pointer-events-none"
+                              className="absolute bottom-full left-1/2 mb-2.5 px-3 py-2 bg-[#080d1a]/95 border border-border-strong rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.5)] text-xs text-cream z-50 w-44 sm:w-52 text-center backdrop-blur-md pointer-events-none"
                             >
                               <span className="block font-bold text-accent mb-0.5 text-[11px]">{tech.name}</span>
                               <p className="text-[10px] text-sage/90 leading-relaxed font-sans">{tech.description}</p>

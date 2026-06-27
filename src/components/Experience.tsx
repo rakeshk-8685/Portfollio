@@ -109,16 +109,14 @@ export default function Experience() {
         <div className="w-full rounded-[32px] border border-border-subtle bg-cardbg backdrop-blur-[20px] shadow-2xl shadow-black/25 overflow-hidden min-h-[500px] grid grid-cols-1 lg:grid-cols-12 relative items-stretch">
           
           {/* LEFT PANEL (30% - Navigator Column) */}
-          <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-border-subtle p-6 flex flex-col justify-start text-left bg-black/[0.08] dark:bg-white/[0.01]">
+          <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-border-subtle p-5 lg:p-6 flex flex-col justify-start text-left bg-black/[0.08] dark:bg-white/[0.01] w-full">
             
-
-
-            <span className="text-[9px] font-mono font-bold tracking-widest text-sage/40 uppercase mb-4 pl-2">
+            <span className="text-[9px] font-mono font-bold tracking-widest text-sage/40 uppercase mb-3 pl-2">
               [NAVIGATOR REGISTER]
             </span>
 
             {/* Navigator items */}
-            <div className="flex flex-col gap-1.5 w-full">
+            <div className="flex flex-row lg:flex-col gap-2 overflow-x-auto lg:overflow-x-visible no-scrollbar w-full pb-2 lg:pb-0 relative z-10">
               {EXPERIENCES.map((exp, idx) => {
                 const isActive = activeIdx === idx;
                 return (
@@ -126,7 +124,7 @@ export default function Experience() {
                     key={exp.title}
                     onMouseEnter={() => setActiveIdx(idx)}
                     onClick={() => setActiveIdx(idx)}
-                    className="relative w-full p-4 rounded-2xl text-left transition-colors duration-300 group cursor-pointer focus:outline-none flex gap-3 items-center"
+                    className="relative flex-shrink-0 w-[230px] lg:w-full p-3.5 rounded-2xl text-left transition-colors duration-300 group cursor-pointer focus:outline-none flex gap-3 items-center"
                   >
                     {/* Active sliding background indicator */}
                     {isActive && (
@@ -137,9 +135,9 @@ export default function Experience() {
                       />
                     )}
 
-                    <div className="relative z-10 flex items-center gap-4 w-full">
+                    <div className="relative z-10 flex items-center gap-3 w-full">
                       {/* Large Index Number */}
-                      <span className={`text-2xl font-mono font-bold transition-colors duration-300 ${
+                      <span className={`text-xl font-mono font-bold transition-colors duration-300 ${
                         isActive ? 'text-accent' : 'text-sage/20 group-hover:text-sage/40'
                       }`}>
                         {exp.index}
@@ -153,12 +151,12 @@ export default function Experience() {
                         <span className="block text-[8px] font-mono text-sage/40 uppercase tracking-widest">
                           /{exp.year}
                         </span>
-                        <h4 className={`text-sm font-semibold truncate transition-colors duration-300 ${
+                        <h4 className={`text-xs font-semibold truncate transition-colors duration-300 ${
                           isActive ? 'text-cream font-bold font-display' : 'text-sage group-hover:text-cream'
                         }`}>
                           {exp.title}
                         </h4>
-                        <span className="block text-[10px] text-sage/60 font-sans truncate">
+                        <span className="block text-[9px] text-sage/60 font-sans truncate">
                           {exp.organization}
                         </span>
                       </div>
@@ -170,7 +168,7 @@ export default function Experience() {
           </div>
 
           {/* RIGHT PANEL (70% - Detailed View Column) */}
-          <div className="lg:col-span-8 p-8 sm:p-10 flex flex-col justify-between items-start text-left min-h-[480px] lg:min-h-auto relative">
+          <div className="lg:col-span-8 p-5 sm:p-8 lg:p-10 flex flex-col justify-between items-start text-left min-h-[350px] sm:min-h-[400px] lg:min-h-auto relative w-full">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeIdx}
